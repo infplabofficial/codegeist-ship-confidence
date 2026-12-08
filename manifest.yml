@@ -3,10 +3,9 @@
 # Replace app.id with the id `forge create` gives you (or paste one from `forge register`).
 # Modules are ordered as the Forge manifest reference documents them.
 app:
-  id: "ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000"
+  id: ari:cloud:ecosystem::app/83d76472-bdf8-4e4e-838a-d81947c42ac9
   runtime:
     name: nodejs22.x
-  # Required when the manifest defines rovo:mcp or rovo:skill (enforced from 2027-01-05).
   rovo:
     tag: shipconf
     description: Judge release readiness from Jira evidence before a sprint ships
@@ -44,16 +43,15 @@ modules:
       function: getShipReadiness
       actionVerb: GET
       description: |
-        Judge whether a Jira epic or sprint is ready to ship. Returns a readiness score from 0 to 100,
-        a verdict (Ready, At risk or Blocked), and every piece of evidence behind it with a link:
-        unfinished child issues, open blockers, pull requests without an approval, and a missing
-        release note. Safe to call at any time; it only reads.
+        Judge whether a Jira epic or sprint is ready to ship: a score from 0 to 100, a verdict
+        (Ready, At risk or Blocked), and the evidence with links. Read-only; safe to call any time.
       inputs:
         epicKey:
           title: Epic or sprint issue key
           type: string
           required: true
-          description: "The Jira issue key to judge, such as ACME-42. An epic, a story or a sprint issue."
+          description: "The Jira issue key to judge, such as ACME-42. An epic, a story or
+            a sprint issue."
     - key: list-ship-blockers
       name: List ship blockers
       function: listBlockers

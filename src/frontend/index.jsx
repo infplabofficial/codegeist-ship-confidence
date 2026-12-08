@@ -255,3 +255,9 @@ export default function ShipConfidencePanel() {
     </Stack>
   );
 }
+
+// Nothing imports this module, so tree shaking drops the panel from the production bundle
+// unless the component is referenced once at the top level. Keep it, or the frame renders blank.
+if (typeof window !== "undefined") {
+  window.__shipConfidencePanel = ShipConfidencePanel;
+}
